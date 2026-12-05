@@ -429,6 +429,33 @@ body {
     box-shadow: var(--shadow-card), inset 0 0 0 2px rgba(230, 191, 120, 0.5);
 }
 
+/* ---------- Animación de apertura: acercamiento + giro de lento a rápido ---------- */
+
+.reveal-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    background: rgba(16, 4, 8, 0.72);
+    animation: stageFade 0.85s ease forwards;
+}
+
+.reveal-card {
+    position: fixed;
+    margin: 0;
+    transform-origin: center center;
+    backface-visibility: visible;
+    transition: none;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(230, 191, 120, 0.55);
+}
+
+@keyframes stageFade {
+    0%   { opacity: 0; }
+    25%  { opacity: 1; }
+    85%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
 /* ---------- Modal estilo app móvil (<dialog>) ---------- */
 
 .surprise-modal {

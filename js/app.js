@@ -8,8 +8,7 @@
 (() => {
     const CONFIG = {
         storageKey: "advent_opened_days_v1",
-        targetMonth: 11, // Diciembre (0-indexado en JS)
-        openDelayMs: 360
+        targetMonth: 11 // Diciembre (0-indexado en JS)
     };
 
     const { DAYS, el, renderBlocks } = window.Advent;
@@ -31,8 +30,8 @@
 
     let previewMode = new URLSearchParams(window.location.search).has("preview");
     const openedDays = loadOpenedDays();
+    let isAnimating = false;
     let toastTimer = null;
-    let modalTimer = null;
     let secretClicks = 0;
     let secretTimer = null;
 
@@ -74,6 +73,79 @@
         dom.modalTitle.textContent = item.title;
         dom.modalBody.replaceChildren(renderBlocks(item.blocks));
         if (!dom.modal.open) dom.modal.showModal();
+    }
+
+    function playOpenAnimation(button, item, onDone) {
+        const front = button.querySelector(".door__front");
+        if (!front || typeof front.animate !== "function") {
+            onDone();
+            return;
+        }
+
+        isAnimating = true;
+        const rect = button.getBoundingClientRect();
+        const dx = window.innerWidth / 2 - (rect.left + rect.width / 2);
+        const dy = window.innerHeight / 2 - (rect.top + rect.height / 2);
+        const targetScale = Math.min(2.1, Math.max(1.3, 240 / Math.max(rect.width, rect.height)));
+        const lerp = (a, b, t) => a + (b - a) * t;
+
+        const clone = front.cloneNode(true);
+        clone.classList.add("reveal-card", `door--${item.card.theme || "wine"}`);
+        if (item.card.size) clone.classList.add(`door--${item.card.size}`);
+        Object.assign(clone.style, {
+            left: `${rect.left}px`,
+            top: `${rect.top}px`,
+            width: `${rect.width}px`,
+            height: `${rect.height}px`
+        });
+
+        const stage = el("div", { className: "reveal-stage", "aria-hidden": "true" }, clone);
+        button.style.visibility = "hidden";
+        document.body.append(stage);
+
+        const anim = clone.animate(
+            [
+                {
+                    offset: 0,
+                    transform: "perspective(900px) translate3d(0px, 0px, 0) scale(1) rotateY(0deg)",
+                    opacity: 1
+                },
+                {
+                    offset: 0.3,
+                    transform: `perspective(900px) translate3d(${dx * 0.4}px, ${dy * 0.4}px, 0) scale(${lerp(1, targetScale, 0.22)}) rotateY(90deg)`,
+                    opacity: 1
+                },
+                {
+                    offset: 0.6,
+                    transform: `perspective(900px) translate3d(${dx * 0.82}px, ${dy * 0.82}px, 0) scale(${lerp(1, targetScale, 0.65)}) rotateY(360deg)`,
+                    opacity: 1
+                },
+                {
+                    offset: 0.86,
+                    transform: `perspective(900px) translate3d(${dx}px, ${dy}px, 0) scale(${targetScale}) rotateY(900deg)`,
+                    opacity: 1
+                },
+                {
+                    offset: 1,
+                    transform: `perspective(900px) translate3d(${dx}px, ${dy}px, 0) scale(${targetScale * 1.15}) rotateY(1080deg)`,
+                    opacity: 0
+                }
+            ],
+            { duration: 850, easing: "linear", fill: "forwards" }
+        );
+
+        let finished = false;
+        const finish = () => {
+            if (finished) return;
+            finished = true;
+            stage.remove();
+            button.style.visibility = "";
+            isAnimating = false;
+            onDone();
+        };
+
+        anim.onfinish = finish;
+        setTimeout(finish, 950);
     }
 
     function buildArtwork(card) {
@@ -146,6 +218,7 @@
 
     // Delegación de eventos: un solo listener para todas las puertas
     dom.grid.addEventListener("click", (e) => {
+        if (isAnimating) return;
         const button = e.target.closest(".door");
         if (!button) return;
 
@@ -160,13 +233,14 @@
             return;
         }
 
-        clearTimeout(modalTimer);
         if (!openedDays.has(item.day)) {
             openedDays.add(item.day);
             saveOpenedDays();
-            button.classList.add("is-opened");
-            button.classList.remove("is-today");
-            modalTimer = setTimeout(() => openModal(item), CONFIG.openDelayMs);
+            playOpenAnimation(button, item, () => {
+                button.classList.add("is-opened");
+                button.classList.remove("is-today");
+                openModal(item);
+            });
         } else {
             openModal(item);
         }
