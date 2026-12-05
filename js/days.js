@@ -2,8 +2,7 @@
  * ÚNICO archivo que necesitás tocar para cargar las sorpresas de cada día (1 al 25).
  *
  * Propiedades opcionales por día en `CUSTOM_DAYS`:
- *  - title: título dentro del modal y al abrir la puerta
- *  - icon: emoji que queda visible cuando la puerta ya se abrió
+ *  - title: título dentro del modal
  *  - card: { img, theme, numPos, size } -> sobrescribe la portada sin tocar illustrations.js
  *          (ej: card: { img: "img/dia2.webp", theme: "rose", numPos: "tl" })
  *  - blocks: lista con cualquier combinación de bloques:

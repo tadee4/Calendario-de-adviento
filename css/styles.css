@@ -46,10 +46,15 @@ body {
     min-height: 100svh;
     font-family: var(--font-sans);
     color: var(--text-light);
-    background:
-        radial-gradient(circle at 20% 0%, rgba(140, 29, 46, 0.55), transparent 55%),
-        radial-gradient(circle at 85% 25%, rgba(28, 58, 46, 0.45), transparent 50%),
-        linear-gradient(180deg, var(--bg-wine) 0%, var(--bg-deep) 100%);
+    background-color: var(--bg-deep);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none'%3E%3Cpath d='M36 22l3 9 9 3-9 3-3 9-3-9-9-3 9-3z' fill='%23e6bf78' fill-opacity='0.22'/%3E%3Cpath d='M198 54l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z' fill='%23fdf6ec' fill-opacity='0.18'/%3E%3Cpath d='M124 148l3.5 10 10 3.5-10 3.5-3.5 10-3.5-10-10-3.5 10-3.5z' fill='%23e6bf78' fill-opacity='0.2'/%3E%3Cpath d='M224 202l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z' fill='%23f2b8c6' fill-opacity='0.24'/%3E%3Cpath d='M86 68c0-4-6-4-6 1 0 4 6 8 6 8s6-4 6-8c0-5-6-5-6-1z' fill='%23f2b8c6' fill-opacity='0.22'/%3E%3Cpath d='M178 140c0-3.5-5-3.5-5 1 0 3.5 5 7 5 7s5-3.5 5-7c0-4.5-5-4.5-5-1z' fill='%23f2b8c6' fill-opacity='0.18'/%3E%3Cpath d='M48 214c0-3.5-5-3.5-5 1 0 3.5 5 7 5 7s5-3.5 5-7c0-4.5-5-4.5-5-1z' fill='%23e6bf78' fill-opacity='0.18'/%3E%3Cg stroke='%23fdf6ec' stroke-opacity='0.16' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M154 24v20M144 34h20M147 27l14 14M161 27l-14 14'/%3E%3Cpath d='M44 128v18M35 137h18M38 131l12 12M50 131l-12 12'/%3E%3Cpath d='M218 118v16M210 126h16M212 120l12 12M224 120l-12 12'/%3E%3Cpath d='M140 226v16M132 234h16M134 228l12 12M146 228l-12 12'/%3E%3C/g%3E%3Ccircle cx='112' cy='96' r='2.5' fill='%23e6bf78' fill-opacity='0.24'/%3E%3Ccircle cx='236' cy='28' r='3' fill='%23f2b8c6' fill-opacity='0.2'/%3E%3Ccircle cx='18' cy='82' r='2' fill='%23fdf6ec' fill-opacity='0.22'/%3E%3Ccircle cx='88' cy='192' r='3' fill='%23fdf6ec' fill-opacity='0.15'/%3E%3Ccircle cx='186' cy='244' r='2.5' fill='%23e6bf78' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E"),
+        radial-gradient(circle at 50% 0%, rgba(230, 191, 120, 0.22), transparent 42%),
+        radial-gradient(circle at 15% 18%, rgba(242, 184, 198, 0.16), transparent 45%),
+        radial-gradient(circle at 88% 35%, rgba(34, 84, 64, 0.42), transparent 48%),
+        radial-gradient(circle at 20% 78%, rgba(130, 24, 41, 0.45), transparent 50%),
+        linear-gradient(180deg, var(--bg-wine) 0%, #310912 52%, var(--bg-deep) 100%);
+    background-size: 260px 260px, auto, auto, auto, auto, auto;
     overflow-x: hidden;
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
@@ -265,50 +270,6 @@ body {
     outline-offset: 2px;
 }
 
-/* Interior visible solo al abrirse */
-.door__inside {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius);
-    background: radial-gradient(circle at 50% 35%, #fffaf2, var(--cream-dark));
-    border: 2px solid var(--gold);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
-    padding: 0.5rem 0.45rem;
-    color: var(--text-ink);
-    box-shadow: inset 0 4px 12px rgba(74, 14, 23, 0.14);
-    visibility: hidden;
-}
-
-.door.is-opened .door__inside {
-    visibility: visible;
-}
-
-.door__inside-icon {
-    font-size: 1.35rem;
-    line-height: 1;
-}
-
-.door__inside-label {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    line-height: 1.15;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.door__inside-hint {
-    font-size: 0.62rem;
-    color: var(--bg-wine-light);
-    opacity: 0.8;
-}
-
 /* Frente redondeado con dibujo y número dinámico */
 .door__front {
     position: relative;
@@ -420,9 +381,34 @@ body {
 }
 
 .door.is-opened .door__front {
-    transform: rotateY(-108deg);
-    opacity: 0.22;
+    opacity: 0.62;
+    filter: saturate(0.82);
+}
+
+/* Medalla discreta de "ya abierto" (se corre sola si el número está arriba a la derecha) */
+.door.is-opened::after {
+    content: "✓";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: var(--bg-deep);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgba(12, 2, 5, 0.35);
     pointer-events: none;
+}
+
+.door.is-opened:has(.door__number--tr)::after {
+    right: auto;
+    left: 8px;
 }
 
 .door--featured .door__front {
@@ -804,8 +790,6 @@ body {
 
     .door__number { font-size: 1.25rem; }
     .door--big .door__number { font-size: 1.6rem; }
-    .door__inside-icon { font-size: 1.65rem; }
-    .door__inside-label { font-size: 0.95rem; }
 
     .surprise-modal { margin: auto; width: min(540px, 92vw); }
     .modal__card {

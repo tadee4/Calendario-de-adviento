@@ -191,16 +191,8 @@
                         opened ? "is-opened" : "",
                         isToday ? "is-today" : ""
                     ].filter(Boolean).join(" "),
-                    "aria-label": `Día ${item.day}${unlocked ? "" : " (bloqueado)"}`
+                    "aria-label": `Día ${item.day}${opened ? " (abierto)" : unlocked ? "" : " (bloqueado)"}`
                 },
-                unlocked &&
-                    el(
-                        "div",
-                        { className: "door__inside" },
-                        el("span", { className: "door__inside-icon" }, item.icon),
-                        el("span", { className: "door__inside-label" }, item.title),
-                        el("span", { className: "door__inside-hint" }, "Ver de nuevo")
-                    ),
                 el(
                     "div",
                     { className: "door__front" },
