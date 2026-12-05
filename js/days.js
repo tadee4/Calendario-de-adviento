@@ -25,7 +25,7 @@ window.Advent = window.Advent || {};
             blocks: [
                 {
                     type: "letter",
-                    text: "Bienvenido diciembre.\n\nArmé este calendario para que cada día tengas una pequeña sorpresa mía hasta Navidad. No hace falta apurarse: disfrutá una puertita por día.",
+                    text: "Bienvenida Mi amor.\n\nArmé este calendario para que cada día tengas una sorpresita mía hasta Navidad(esta armado rapido porque ALGUIEN me aviso tarde de la existencia de esto).",
                     sign: "Con amor"
                 }
             ]
@@ -36,12 +36,12 @@ window.Advent = window.Advent || {};
             blocks: [
                 {
                     type: "photo",
-                    src: "",
-                    caption: "Acá podés poner una foto favorita de ustedes dos (ej: img/dia2.jpg)"
+                    src: "img/di2.webp",
+                    caption: ""
                 },
                 {
                     type: "letter",
-                    text: "Cada vez que veo esta foto me acuerdo de lo bien que la pasamos ese día."
+                    text: "Cada vez que veo esta foto me acuerdo de lo bien que la pasamos ese fin de semana."
                 }
             ]
         },
@@ -52,8 +52,8 @@ window.Advent = window.Advent || {};
                 {
                     type: "coupon",
                     tag: "Vale canjeable",
-                    title: "Noche de pelis + comida favorita",
-                    note: "Elegís la peli y la comida. Sin fecha de vencimiento."
+                    title: "Noche de pelis + comida ",
+                    note: "Vemos la peli que quieras y te cocino lo que quieras. Sin fecha de vencimiento."
                 }
             ]
         },

@@ -624,6 +624,24 @@ body {
     color: var(--text-muted);
 }
 
+.block-coupon__btn {
+    margin-top: 0.9rem;
+    padding: 0.5rem 1.15rem;
+    border-radius: 999px;
+    border: none;
+    background: var(--gold);
+    color: var(--bg-deep);
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+}
+
+.block-coupon__btn:active {
+    transform: scale(0.96);
+}
+
 .block-song {
     display: flex;
     flex-wrap: wrap;
@@ -821,7 +839,8 @@ body {
     .btn-ghost:hover { background: rgba(230, 191, 120, 0.22); }
     .modal__close:hover { background: rgba(74, 14, 23, 0.08); transform: rotate(90deg); }
     .block-photo:hover { transform: rotate(0deg); }
-    .block-song__link:hover { filter: brightness(1.06); }
+    .block-song__link:hover,
+    .block-coupon__btn:hover { filter: brightness(1.06); }
     .block-trivia__btn:hover:not(:disabled) {
         background: #fdf2f4;
         border-color: var(--bg-wine-light);
