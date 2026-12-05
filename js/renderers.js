@@ -161,6 +161,66 @@ window.Advent = window.Advent || {};
             return box;
         },
 
+        secret(block) {
+            const normalize = (str) =>
+                String(str || "")
+                    .trim()
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "");
+
+            const validAnswers = (Array.isArray(block.answer) ? block.answer : [block.answer]).map(normalize);
+            const input = el("input", {
+                type: "text",
+                className: "block-secret__input",
+                placeholder: block.placeholder || "Escribí la palabra secreta...",
+                autocomplete: "off"
+            });
+            const submitBtn = el("button", { type: "submit", className: "block-secret__btn" }, "Probar");
+            const feedback = el("p", { className: "block-trivia__feedback" });
+            const rewardWrap = el("div", { className: "block-secret__reward", hidden: true });
+
+            const form = el(
+                "form",
+                {
+                    className: "block-secret__form",
+                    onSubmit: (e) => {
+                        e.preventDefault();
+                        const attempt = normalize(input.value);
+                        if (!attempt) return;
+
+                        if (validAnswers.includes(attempt)) {
+                            input.disabled = true;
+                            submitBtn.disabled = true;
+                            feedback.classList.remove("is-error");
+                            feedback.textContent = block.successText || "¡Adivinaste! ✨";
+                            rewardWrap.hidden = false;
+                            if (block.rewardBlocks?.length) {
+                                rewardWrap.replaceChildren(window.Advent.renderBlocks(block.rewardBlocks));
+                            } else if (block.reward) {
+                                rewardWrap.replaceChildren(el("p", { className: "block-letter" }, block.reward));
+                            }
+                        } else {
+                            feedback.classList.add("is-error");
+                            feedback.textContent = block.errorText || "Mmm no es esa... ¡probá de nuevo!";
+                            input.focus();
+                        }
+                    }
+                },
+                input,
+                submitBtn
+            );
+
+            return el(
+                "div",
+                { className: "block-secret" },
+                el("p", { className: "block-trivia__q" }, block.hint || "Adiviná la palabra secreta"),
+                form,
+                feedback,
+                rewardWrap
+            );
+        },
+
         custom(block) {
             return typeof block.render === "function" ? block.render(el) : null;
         }

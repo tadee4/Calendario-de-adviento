@@ -26,7 +26,7 @@ window.Advent = window.Advent || {};
                 {
                     type: "letter",
                     text: "Bienvenida Mi amor.\n\nArmé este calendario para que cada día tengas una sorpresita mía hasta Navidad(esta armado rapido porque ALGUIEN me aviso tarde de la existencia de esto).",
-                    sign: "Con amor"
+                    sign: "Con amor Tadeo"
                 }
             ]
         },
@@ -63,9 +63,9 @@ window.Advent = window.Advent || {};
             blocks: [
                 {
                     type: "song",
-                    title: "Canción dedicada (ejemplo)",
-                    artist: "Artista",
-                    url: "https://open.spotify.com/"
+                    title: "En un solo dia",
+                    artist: "Morat",
+                    url: "https://open.spotify.com/intl-es/track/2quYcQ34rPm5AtvpNCWDsg?si=20428856a20d48ee"
                 },
                 {
                     type: "letter",
@@ -79,21 +79,117 @@ window.Advent = window.Advent || {};
             blocks: [
                 {
                     type: "trivia",
-                    question: "¿Ejemplo: dónde fue nuestra primera salida?",
-                    options: ["En un café", "En el cine", "A caminar por la plaza"],
+                    question: "¿En donde nos juntamos por primera ves?",
+                    options: ["El cerro", "Tu casa", "La 63"],
                     answerIndex: 0,
-                    reward: "¡Correcto! Te ganaste un abrazo enorme hoy."
+                    reward: "¡Correcto! Te ganaste muchos besitos."
                 }
             ]
         },
         6: {
+            title: "Un vale especial",
+            icon: "🎟️",
+            blocks: [
+                {
+                    type: "coupon",
+                    tag: "Vale canjeable",
+                    title: "El helado que quieras",
+                    note: "Vamos a grido y elegis lo que quieras"
+                }
+            ]
+        },
+        7: {
+           title: "Primer semana de diciembre",
+            icon: "💌",
+            blocks: [
+                {
+                    type: "letter",
+                    text: "Nose que estaremos haciendo este dia pero lo mas seguro es que estudiando asi que aprovecho para decirte que le metas con todo, que ya termina el año y vas a podes descansar bien como tanto te mereces mi amor",
+                    sign: "Con amor Tadeo"
+                }
+            ] 
+        },
+        8:{
+            title:"Mini trivia sobre nosotros",
+            blocks:[
+                {
+                    type: "trivia",
+                    question: "¿Cual fue nuestra primera interaccion en bariloche?",
+                    options: ["Noche de disfraces", "Ultima noche", "En el aeropuerto","En la charla del indio"],
+                    answerIndex: 3,
+                    reward: "¡Correcto! Te ganaste un abracito muy largo."
+                }
+            ]
+        },
+        9:{
+           title: "Un recuerdo nuestro",
+            icon: "📸",
+            blocks: [
+                {
+                    type: "photo",
+                    src: "img/dia9.webp",
+                    caption: ""
+                },
+                {
+                    type: "letter",
+                    text: "Esta foto me hace acordar de lo hermoso que es empezar el año con el amor de mi vida"
+                }
+            ] 
+        },
+        10: {
+            title: "Otra canción que es nuestra",
+            blocks: [
+                {
+                    type: "song",
+                    title: "Nombre de la canción",
+                    artist: "Artista",
+                    url: "https://open.spotify.com/intl-es/track/45J4avUb9Ni0bnETYaYFVJ?si=e295d23ec0104be4"
+                },
+                {
+                    type: "letter",
+                    text: "Estuvimos escuchando tanto esta cancion que ya es imposible no acordarme de vos cuando la escucho"
+                }
+            ]
+        },
+        11: {
             title: "Sorpresa oculta",
-            icon: "✨",
             blocks: [
                 {
                     type: "reveal",
-                    coverText: "Tocá acá para descubrir la sorpresa",
-                    secret: "Hoy te espera un detalle especial cuando nos veamos ❤"
+                    coverText: "Tocá acá para descubrir tu sorpresa de hoy",
+                    secret: "Hoy vamos a comprar facturitas y a ir a tomar mates al autodromo(si el dia acompaña)❤"
+                }
+            ]
+        },
+        12: {
+            title: "5 cosas que amo de vos",
+            blocks: [
+                {
+                    type: "letter",
+                    text: "1. Cómo te reís cuando miramos reels juntos\n2. Tus ataques de amor\n3. Cuando hablas de cosas de tu carrera\n4. Lo compañera que sos conmigo\n5. Que no te rendis aunque estes en un mal momento",
+                    sign: "Te amo, Tadeo"
+                }
+            ]
+        },
+        13: {
+            title: "Un vale especial",
+            blocks: [
+                {
+                    type: "coupon",
+                    tag: "Vale canjeable",
+                    title: "Una limonada en ogham",
+                    note: "Elegís cuándo y vamos. Sin fecha de vencimiento."
+                }
+            ]
+        },
+        14: {
+            title: "Palabra secreta",
+            blocks: [
+                {
+                    type: "secret",
+                    hint: "Pista: Primer lugar del mundo donde viajariamos si nos dan a elegir",
+                    answer: ["disney"],
+                    reward: "¡Exacto! te ganaste un viaje a disney pagado por vos❤"
                 }
             ]
         },
