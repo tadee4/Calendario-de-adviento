@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Calendario de Adviento</title>
+    <meta name="description" content="25 días de sorpresas, recuerdos y amor.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Nieve decorativa en CSS puro -->
+    <div class="snowfall" aria-hidden="true"></div>
+
+    <!-- Guirnalda de lucecitas navideñas -->
+    <div class="lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <header class="hero">
+        <p class="hero__eyebrow">Para</p>
+        <h1 class="hero__title">Alina</h1>
+        <p class="hero__subtitle">
+            Calendario de Adviento para mi Nunu
+            <button type="button" class="secret-trigger" id="secretTrigger" aria-label="Corazón decorativo" title="❤">❤</button>
+        </p>
+
+        <div class="preview-bar" id="previewBar" hidden>
+            <span>Modo prueba activo (todos los días desbloqueados)</span>
+            <button type="button" class="btn-ghost" id="resetProgressBtn">Reiniciar abiertos</button>
+            <button type="button" class="btn-ghost" id="exitPreviewBtn">Salir</button>
+        </div>
+    </header>
+
+    <main class="calendar-wrapper">
+        <section class="calendar-grid" id="calendarGrid" aria-label="Calendario de Adviento del 1 al 25 de diciembre"></section>
+    </main>
+
+    <footer class="footer">
+        <p>Hecho con mucho amor · Diciembre</p>
+    </footer>
+
+    <!-- Modal nativo accesible para mostrar la sorpresa de cada día -->
+    <dialog class="surprise-modal" id="surpriseModal" aria-labelledby="modalTitle">
+        <div class="modal__card">
+            <header class="modal__header">
+                <span class="modal__badge" id="modalDayBadge">Día 1</span>
+                <button type="button" class="modal__close" id="modalClose" aria-label="Cerrar">&times;</button>
+            </header>
+            <h2 class="modal__title" id="modalTitle"></h2>
+            <div class="modal__body" id="modalBody"></div>
+        </div>
+    </dialog>
+
+    <!-- Toast liviano para avisos (ej: día todavía bloqueado) -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/illustrations.js" defer></script>
+    <script src="js/days.js" defer></script>
+    <script src="js/renderers.js" defer></script>
+    <script src="js/app.js" defer></script>
+</body>
+</html>
