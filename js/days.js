@@ -141,8 +141,8 @@ window.Advent = window.Advent || {};
             blocks: [
                 {
                     type: "song",
-                    title: "Nombre de la canción",
-                    artist: "Artista",
+                    title: "luther",
+                    artist: "Kendrick Lamar",
                     url: "https://open.spotify.com/intl-es/track/45J4avUb9Ni0bnETYaYFVJ?si=e295d23ec0104be4"
                 },
                 {
